@@ -253,6 +253,7 @@ class NotesApp {
         this.dragToggle = document.getElementById('dragToggle');
         this.dragIcon = document.getElementById('dragIcon');
         this.dragText = document.getElementById('dragText');
+        this.pcClock = document.getElementById('pcClock');
 
         this.dragEnabled = false;
 
@@ -268,6 +269,25 @@ class NotesApp {
         this.applyLanguage();
         this.renderNotes();
         this.attachEventListeners();
+        this.updateClock();
+        setInterval(() => this.updateClock(), 1000);
+    }
+
+    updateClock() {
+        const now = new Date();
+        const time = now.toLocaleTimeString(this.currentLanguage === 'ar' ? 'ar-EG' : 'en-US', {
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: true
+        });
+        const date = now.toLocaleDateString(this.currentLanguage === 'ar' ? 'ar-EG' : 'en-US', {
+            weekday: 'long',
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+        });
+        this.pcClock.innerHTML = `<span class="clock-time">${time}</span> &nbsp;|&nbsp; ${date}`;
     }
 
     // Attach event listeners to UI elements

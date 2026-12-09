@@ -113,6 +113,19 @@ h1 {
   font-size: 1rem;
 }
 
+.pc-clock {
+  margin-top: 8px;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 1px;
+}
+
+.pc-clock .clock-time {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
 .header-actions {
   position: absolute;
   top: 0;
