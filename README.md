@@ -32,9 +32,7 @@
 
 ---
 
-
-
-**Developed with ❤️ by Eng. Aly Amer**
+**Developed with ❤️ by  Eng. Aly Amer**
 
 
 
