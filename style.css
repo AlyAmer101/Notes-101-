@@ -193,7 +193,8 @@ h1 {
 .theme-toggle,
 .language-toggle,
 .guide-toggle,
-.drag-toggle {
+.drag-toggle,
+.random-toggle {
   background: var(--card-bg);
   border: 2px solid var(--border);
   color: var(--text-primary);
@@ -213,9 +214,37 @@ h1 {
 .theme-toggle:hover,
 .language-toggle:hover,
 .guide-toggle:hover,
-.drag-toggle:hover {
+.drag-toggle:hover,
+.random-toggle:hover {
   background: var(--card-hover);
   transform: translateY(-2px);
+}
+
+.random-toggle {
+  color: white;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.random-toggle:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.note-card.random-highlight {
+  animation: random-pulse 2s ease;
+}
+
+@keyframes random-pulse {
+  0%,
+  100% {
+    box-shadow: 0 4px 15px var(--shadow);
+  }
+  20%,
+  60% {
+    box-shadow: 0 0 0 3px var(--accent), 0 0 25px var(--accent);
+    transform: scale(1.02);
+  }
 }
 
 .language-toggle {

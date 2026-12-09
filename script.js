@@ -254,6 +254,8 @@ class NotesApp {
         this.dragIcon = document.getElementById('dragIcon');
         this.dragText = document.getElementById('dragText');
         this.pcClock = document.getElementById('pcClock');
+        this.randomToggle = document.getElementById('randomToggle');
+        this.randomText = document.getElementById('randomText');
 
         this.dragEnabled = false;
 
@@ -315,6 +317,9 @@ class NotesApp {
 
         // Guide toggle button
         this.guideToggle.addEventListener('click', () => this.openGuide());
+
+        // Random note button
+        this.randomToggle.addEventListener('click', () => this.showRandomNote());
 
         // Guide close button
         this.guideClose.addEventListener('click', () => this.closeGuide());
@@ -386,6 +391,27 @@ class NotesApp {
         // Handle accessibility
         const isCollapsed = header.classList.contains('collapsed');
         header.setAttribute('aria-expanded', !isCollapsed);
+    }
+
+    showRandomNote() {
+        const activeNotes = this.notes.filter(note => !note.archived);
+        if (activeNotes.length === 0) return;
+
+        const picked = activeNotes[Math.floor(Math.random() * activeNotes.length)];
+
+        if (this.notesHeader.classList.contains('collapsed')) {
+            this.toggleSection(this.notesHeader, this.notesWrapper);
+        }
+
+        const card = this.notesContainer.querySelector(`.note-card[data-id="${picked.id}"]`);
+        if (!card) return;
+
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.classList.remove('random-highlight');
+        void card.offsetWidth;
+        card.classList.add('random-highlight');
+        setTimeout(() => card.classList.remove('random-highlight'), 2000);
+        this.headerControls.classList.remove('visible');
     }
 
     // Detect text direction (RTL/LTR)
@@ -875,6 +901,7 @@ class NotesApp {
         document.getElementById('archiveEmptyStateText').textContent = t.archiveEmptyStateText;
         document.getElementById('guideModalTitle').textContent = t.guideTitle;
         this.guideText.textContent = t.guideTitle;
+        this.randomText.textContent = this.currentLanguage === 'ar' ? 'ملاحظة عشوائية' : 'Random Note';
         this.languageText.textContent = t.languageCode === 'AR' ? 'English' : 'العربية';
         this.languageIcon.textContent = t.languageCode === 'AR' ? '🇺🇸' : '🇪🇬';
         this.applyTheme(); // Update theme toggle text
