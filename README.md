@@ -1,4 +1,4 @@
-# 📝📝 101 Notes
+# 📝 101 Notes
 
 **101 Notes** is a sophisticated, minimalist web-based note-taking application designed to help you organize your thoughts and daily tasks with speed and elegance. The application prioritizes user experience (UX) through a clean, intuitive interface that supports seamless organization and multi-language usage.
 
